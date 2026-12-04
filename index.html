@@ -646,9 +646,17 @@
     if (isOpen || running || drag || cat.dataset.state !== 'idle' || cat.dataset.act) return;
     const phrases = (store.settings.phrases || '').split('\n').map((x) => x.trim()).filter(Boolean);
     if (phrases.length && Math.random() < .2) { say(pick(phrases), 6000); return; }
-    const opts = ['yawn', 'groom', 'stretch', 'spin'];
-    if (store.settings.wander) opts.push('walk', 'walk', 'walk', 'walk');
-    const act = pick(opts);
+    // Each time Mochi decides what to do: WALK_CHANCE of the time it goes for a walk, otherwise
+    // it may yawn, groom, stretch or chase its tail (as often as before), or just keep sitting.
+    // Walks used to be picked 50% of the time; 0.15 is 70% less often.
+    const WALK_CHANCE = 0.15;
+    const r = Math.random();
+    let act = null;
+    const fidgets = ['yawn', 'groom', 'stretch', 'spin'];
+    if (!store.settings.wander) act = pick(fidgets);
+    else if (r < WALK_CHANCE) act = 'walk';
+    else if (r < WALK_CHANCE + 0.5) act = pick(fidgets);
+    if (!act) return;
     if (act === 'walk') {
       strollLeft = pick([0, 0, 1, 2]);
       stretchPlanned = Math.random() < .2; // about one walk in five includes a stretch
