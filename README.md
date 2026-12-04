@@ -19,7 +19,8 @@ Mochi is a small always-on-top Electron app. It has no accounts and makes no net
 **Personality**
 - Eyes follow your cursor
 - Click for hearts, hold to pet (purring), drag to pick up, shake for a dizzy reaction
-- Idle behaviors: yawning, grooming, stretching, chasing its tail, wandering along the screen
+- Idle behaviors: yawning, grooming, stretching, chasing its tail
+- Strolls across the screen on a real side-view walk cycle: it eases in and out, pauses to sit, and washes itself afterwards (turn this off with "Wander around")
 - Moods by time of day: lively in the morning, sleepy at night
 - Rename it, choose a personality (sweet, sassy, calm), and add your own sayings
 
@@ -36,6 +37,8 @@ Mochi is a small always-on-top Electron app. It has no accounts and makes no net
 You need [Node.js](https://nodejs.org) 18 or newer.
 
 ```bash
+git clone https://github.com/Mari-em23/Mochi-Companion.git
+cd Mochi-Companion
 npm install
 npm start
 ```
@@ -47,6 +50,8 @@ npm run dist
 ```
 
 The installer appears in `dist/` (an `.exe` setup on Windows, `.dmg` on macOS, `.AppImage` on Linux). Build on the system you are targeting.
+
+To try the packaged app without installing it, run `dist/win-unpacked/Mochi.exe` (Windows).
 
 "Start with my computer" in the Style tab only works in the installed app, not under `npm start`.
 
