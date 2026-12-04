@@ -1,0 +1,186 @@
+const { app, BrowserWindow, ipcMain, screen, globalShortcut } = require('electron');
+const path = require('path');
+const fs = require('fs');
+
+const SIZES = {
+  collapsed: { width: 260, height: 360 },
+  open: { width: 340, height: 620 },
+};
+
+let win;
+let currentSize = SIZES.collapsed;
+let walkTimer = null;
+
+const dataFile = (name) => path.join(app.getPath('userData'), name);
+
+function createWindow() {
+  const { workArea } = screen.getPrimaryDisplay();
+  win = new BrowserWindow({
+    ...SIZES.collapsed,
+    x: workArea.x + workArea.width - SIZES.collapsed.width - 24,
+    y: workArea.y + workArea.height - SIZES.collapsed.height - 8,
+    transparent: true,
+    frame: false,
+    hasShadow: false,
+    alwaysOnTop: true,
+    skipTaskbar: true,
+    webPreferences: {
+      preload: path.join(__dirname, 'preload.js'),
+      contextIsolation: true,
+      nodeIntegration: false,
+      autoplayPolicy: 'no-user-gesture-required',
+    },
+  });
+  win.setAlwaysOnTop(true, 'floating');
+  win.setVisibleOnAllWorkspaces(true);
+  win.loadFile('index.html');
+}
+
+// ---------- Window size and dragging ----------
+// Expand or collapse while keeping the bottom-right corner fixed.
+ipcMain.on('set-open', (_e, isOpen) => {
+  if (!win) return;
+  stopWalk();
+  const size = isOpen ? SIZES.open : SIZES.collapsed;
+  currentSize = size;
+  const b = win.getBounds();
+  win.setBounds({
+    x: b.x + b.width - size.width,
+    y: b.y + b.height - size.height,
+    width: size.width,
+    height: size.height,
+  });
+});
+
+ipcMain.on('drag-by', (_e, dx, dy) => {
+  if (!win) return;
+  stopWalk();
+  // Always pass the full bounds: setPosition alone can make the window grow
+  // on Windows when display scaling is above 100%.
+  const b = win.getBounds();
+  win.setBounds({
+    x: Math.round(b.x + dx),
+    y: Math.round(b.y + dy),
+    width: currentSize.width,
+    height: currentSize.height,
+  });
+});
+
+// ---------- Walking ----------
+function stopWalk() {
+  if (!walkTimer) return;
+  clearInterval(walkTimer);
+  walkTimer = null;
+  if (win && !win.isDestroyed()) win.webContents.send('walk-end');
+}
+
+ipcMain.on('walk', (_e, dir, distance) => {
+  if (!win || walkTimer) return;
+  const b = win.getBounds();
+  const area = screen.getDisplayMatching(b).workArea;
+  const minX = area.x;
+  const maxX = area.x + area.width - b.width;
+  const room = (d) => (d > 0 ? maxX - b.x : b.x - minX);
+  // Not enough room that way (for example, parked in the corner)? Turn around.
+  if (room(dir) < 60) dir = -dir;
+  if (room(dir) < 60) {
+    win.webContents.send('walk-end');
+    return;
+  }
+  const target = dir > 0 ? Math.min(maxX, b.x + distance) : Math.max(minX, b.x - distance);
+  // Speed varies per walk, and the cat eases in and out instead of sliding at a fixed pace.
+  const speed = 85 + Math.random() * 45; // pixels per second
+  const duration = (Math.abs(target - b.x) / speed) * 1000;
+  win.webContents.send('walk-start', dir, speed);
+  const A = 0.15; // fraction of the walk spent speeding up, and again slowing down
+  const vmax = 1 / (1 - A);
+  const ease = (u) =>
+    u < A ? (vmax * u * u) / (2 * A)
+    : u < 1 - A ? vmax * (A / 2 + (u - A))
+    : 1 - (vmax * (1 - u) * (1 - u)) / (2 * A);
+  const y = b.y;
+  const t0 = Date.now();
+  walkTimer = setInterval(() => {
+    const u = Math.min(1, (Date.now() - t0) / duration);
+    const x = Math.round(b.x + (target - b.x) * ease(u));
+    win.setBounds({ x, y, width: currentSize.width, height: currentSize.height });
+    if (u >= 1) stopWalk();
+  }, 16);
+});
+ipcMain.on('walk-stop', stopWalk);
+
+// ---------- Eyes follow the cursor ----------
+let lastLook = '';
+setInterval(() => {
+  if (!win || win.isDestroyed()) return;
+  const p = screen.getCursorScreenPoint();
+  const b = win.getBounds();
+  const cx = b.x + b.width / 2;
+  const cy = b.y + b.height - 150; // roughly where the cat's face is
+  const dx = p.x - cx;
+  const dy = p.y - cy;
+  const dist = Math.hypot(dx, dy) || 1;
+  const f = Math.min(dist / 160, 1);
+  const lx = Math.round((dx / dist) * f * 50) / 10;
+  const ly = Math.round((dy / dist) * f * 40) / 10;
+  const key = `${lx},${ly}`;
+  if (key !== lastLook) {
+    lastLook = key;
+    win.webContents.send('look', lx, ly);
+  }
+}, 90);
+
+// ---------- Saved data (notes, to-dos, stats, settings) ----------
+ipcMain.handle('store-load', () => {
+  try {
+    return JSON.parse(fs.readFileSync(dataFile('store.json'), 'utf8'));
+  } catch {}
+  // First run after upgrading: bring over the old single notes.txt, if any.
+  try {
+    const text = fs.readFileSync(dataFile('notes.txt'), 'utf8');
+    if (text) return { notes: [{ id: 1, text }], active: 1 };
+  } catch {}
+  return null;
+});
+
+ipcMain.on('store-save', (_e, data) => {
+  try {
+    fs.writeFileSync(dataFile('store.json'), JSON.stringify(data), 'utf8');
+  } catch (err) {
+    console.error(err);
+  }
+});
+
+// Launch at login only works in the installed app, not under `npm start`.
+ipcMain.handle('startup-get', () => ({
+  supported: app.isPackaged,
+  enabled: app.getLoginItemSettings().openAtLogin,
+}));
+ipcMain.on('startup-set', (_e, on) => {
+  if (app.isPackaged) app.setLoginItemSettings({ openAtLogin: !!on });
+});
+
+ipcMain.on('quit', () => app.quit());
+
+// Only one Mochi at a time (matters when it also starts with your computer).
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => {
+    if (!win) return;
+    win.show();
+    win.webContents.send('toggle-panel');
+  });
+  app.whenReady().then(() => {
+    createWindow();
+    // Ctrl+Alt+M (Cmd+Alt+M on Mac) opens or closes the panel from any app.
+    globalShortcut.register('CommandOrControl+Alt+M', () => {
+      if (!win) return;
+      win.show();
+      win.focus();
+      win.webContents.send('toggle-panel');
+    });
+  });
+}
+app.on('will-quit', () => globalShortcut.unregisterAll());
+app.on('window-all-closed', () => app.quit());

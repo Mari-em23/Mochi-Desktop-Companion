@@ -1,0 +1,56 @@
+{
+  "name": "desk-mochi",
+  "version": "1.0.0",
+  "description": "Mochi, a cute desktop cat with a notepad, to-do list, focus timer and stats",
+  "main": "main.js",
+  "license": "MIT",
+  "author": "Your Name",
+  "keywords": [
+    "electron",
+    "desktop-pet",
+    "pomodoro",
+    "notes",
+    "todo"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.example.mochi",
+    "productName": "Mochi",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png"
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Utility",
+      "icon": "build/icon.png"
+    }
+  }
+}
