@@ -3,7 +3,7 @@ const path = require('path');
 const fs = require('fs');
 
 const SIZES = {
-  collapsed: { width: 260, height: 360 },
+  collapsed: { width: 300, height: 360 },
   open: { width: 340, height: 620 },
 };
 

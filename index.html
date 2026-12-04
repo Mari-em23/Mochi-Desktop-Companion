@@ -129,21 +129,36 @@
   @keyframes float { 0%, 100% { transform: translateY(0); opacity: .5; } 50% { transform: translateY(-6px); opacity: 1; } }
 
   .walk { display: none; }
-  #cat[data-act="walk"] .sit { display: none; }
-  #cat[data-act="walk"] .walk { display: inline; }
+  #cat[data-act="walk"] .sit, #cat[data-act="wstretch"] .sit { display: none; }
+  #cat[data-act="walk"] .walk, #cat[data-act="wstretch"] .walk { display: inline; }
   .deep { fill: var(--fur-deep); }
-  .leg { transform-box: fill-box; transform-origin: 50% 0%; animation: step var(--gait, .7s) linear infinite; }
-  .leg.b { animation-delay: calc(var(--gait, .7s) * -.5); }
+  .leg { transform-box: fill-box; transform-origin: 50% 0%; }
+  #cat[data-act="walk"] .leg { animation: step var(--gait, .7s) linear infinite; }
+  #cat[data-act="walk"] .leg.b { animation-delay: calc(var(--gait, .7s) * -.5); }
   @keyframes step {
     0% { transform: rotate(-22deg) scaleY(1); }
     60% { transform: rotate(22deg) scaleY(1); }
     80% { transform: rotate(0deg) scaleY(.8); }
     100% { transform: rotate(-22deg) scaleY(1); }
   }
-  .wbob { animation: bob calc(var(--gait, .7s) / 2) ease-in-out infinite; }
+  #cat[data-act="walk"] .wbob { animation: bob calc(var(--gait, .7s) / 2) ease-in-out infinite; }
   @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
   .wtail { transform-box: fill-box; transform-origin: 100% 100%; animation: tailsway 1.6s ease-in-out infinite; }
   @keyframes tailsway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(7deg); } }
+  /* Stretch while out for a walk: front legs reach forward, head dips, rear and tail go up */
+  .whead { transform-origin: 146px 112px; }
+  .wbob { transform-origin: 130px 176px; }
+  #cat[data-act="wstretch"] .wbob { animation: ws-body 2.6s ease-in-out both; }
+  #cat[data-act="wstretch"] .whead { animation: ws-head 2.6s ease-in-out both; }
+  #cat[data-act="wstretch"] .leg.fl { animation: ws-front 2.6s ease-in-out both; }
+  #cat[data-act="wstretch"] .leg.bl { animation: ws-back 2.6s ease-in-out both; }
+  #cat[data-act="wstretch"] .wtail { animation: ws-tail 2.6s ease-in-out both; }
+  #cat[data-act="wstretch"] .walk .eye { animation: none; transform: scaleY(.15); }
+  @keyframes ws-body { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(12deg); } }
+  @keyframes ws-head { 0%, 100% { transform: translateY(0) rotate(0); } 25%, 75% { transform: translate(6px, 8px) rotate(10deg); } }
+  @keyframes ws-front { 0%, 100% { transform: translateY(0) rotate(0); } 25%, 75% { transform: translateY(16px) rotate(-55deg); } }
+  @keyframes ws-back { 0%, 100% { transform: translateY(0) scaleY(1); } 25%, 75% { transform: translateY(-12px) scaleY(1.25); } }
+  @keyframes ws-tail { 0%, 100% { transform: rotate(0); } 25%, 75% { transform: rotate(-20deg); } }
   .sacc { display: none; }
   #cat[data-acc="bow"] .sacc-bow, #cat[data-acc="hat"] .sacc-hat, #cat[data-acc="santa"] .sacc-santa,
   #cat[data-acc="glasses"] .sacc-glasses, #cat[data-acc="scarf"] .sacc-scarf,
@@ -345,14 +360,15 @@
         <ellipse cx="121" cy="151" rx="13" ry="3" fill="#8A5A3C"/>
       </g>
      </g>
-     <g class="walk" transform="translate(0,6)">
-      <g class="leg b"><rect class="deep" x="78" y="134" width="11" height="42" rx="5.5"/><ellipse class="deep" cx="83.5" cy="177" rx="8.5" ry="5.5"/></g>
-      <g class="leg a"><rect class="deep" x="126" y="134" width="11" height="42" rx="5.5"/><ellipse class="deep" cx="131.5" cy="177" rx="8.5" ry="5.5"/></g>
+     <g class="walk"><g class="wfit" transform="translate(-29.4,-21.2) scale(1.15)">
+      <g class="leg b bl"><rect class="deep" x="78" y="134" width="11" height="42" rx="5.5"/><ellipse class="deep" cx="83.5" cy="177" rx="8.5" ry="5.5"/></g>
+      <g class="leg a fl"><rect class="deep" x="126" y="134" width="11" height="42" rx="5.5"/><ellipse class="deep" cx="131.5" cy="177" rx="8.5" ry="5.5"/></g>
       <g class="wbob">
         <g class="wtail"><path class="deep-s" d="M50 124 C24 124 14 92 30 74" fill="none" stroke-width="12" stroke-linecap="round"/></g>
         <ellipse class="fur" cx="92" cy="128" rx="46" ry="26"/>
         <g class="patch" clip-path="url(#bodyclip)"><ellipse cx="68" cy="118" rx="22" ry="16" fill="#E9A15F"/><ellipse cx="114" cy="142" rx="16" ry="12" fill="#4A3B38"/></g>
         <ellipse class="belly" cx="92" cy="144" rx="34" ry="11"/>
+        <g class="whead"><g transform="translate(146 96) scale(1.35) translate(-146 -96)">
         <g class="ear-l"><path class="fur fur-s" d="M118 82 L122 50 L146 68 Z" stroke-width="4" stroke-linejoin="round"/><path class="inner" d="M124 72 L126 58 L138 68 Z"/></g>
         <g class="ear-r"><path class="fur fur-s" d="M148 68 L168 48 L176 80 Z" stroke-width="4" stroke-linejoin="round"/><path class="inner" d="M154 68 L166 56 L170 74 Z"/></g>
         <ellipse class="fur" cx="146" cy="96" rx="34" ry="30"/>
@@ -372,10 +388,11 @@
         <g class="sacc sacc-nightcap"><path d="M128 76 Q130 40 172 64 Q152 56 164 78 Z" fill="#6E7FD8"/><circle cx="146" cy="54" r="2" fill="#fff"/><rect x="126" y="70" width="42" height="9" rx="4.5" fill="#DDE3FF"/><circle cx="172" cy="64" r="6" fill="#fff"/></g>
         <g class="sacc sacc-glasses" fill="rgba(255,255,255,.2)" stroke="#7A4E2D" stroke-width="2.6"><circle cx="160" cy="94" r="12"/><path d="M148 91 L126 85" fill="none" stroke-linecap="round"/></g>
         <g class="sacc sacc-scarf"><path d="M116 112 Q132 136 158 126 L156 138 Q132 148 114 126 Z" fill="#5BA8D8"/><rect x="108" y="128" width="12" height="26" rx="4" fill="#5BA8D8" transform="rotate(8 114 128)"/><path d="M108 138 h14 M109 146 h14" stroke="#fff" stroke-width="2.5" opacity=".8"/></g>
+        </g></g>
       </g>
-      <g class="leg a"><rect class="fur" x="62" y="134" width="11" height="42" rx="5.5"/><ellipse class="belly" cx="67.5" cy="177" rx="8.5" ry="5.5"/></g>
-      <g class="leg b"><rect class="fur" x="114" y="134" width="11" height="42" rx="5.5"/><ellipse class="belly" cx="119.5" cy="177" rx="8.5" ry="5.5"/></g>
-     </g>
+      <g class="leg a bl"><rect class="fur" x="62" y="134" width="11" height="42" rx="5.5"/><ellipse class="belly" cx="67.5" cy="177" rx="8.5" ry="5.5"/></g>
+      <g class="leg b fl"><rect class="fur" x="114" y="134" width="11" height="42" rx="5.5"/><ellipse class="belly" cx="119.5" cy="177" rx="8.5" ry="5.5"/></g>
+     </g></g>
 
     </g>
 
@@ -614,7 +631,7 @@
   }
 
   // ---------- Idle behaviors and walking ----------
-  let strollLeft = 0, walkGuard;
+  let strollLeft = 0, stretchPlanned = false, walkGuard;
   function doLeg(dir) {
     cat.dataset.dir = dir; setAct('walk');
     window.mochi.walk(dir, rand(140, 420));
@@ -634,6 +651,7 @@
     const act = pick(opts);
     if (act === 'walk') {
       strollLeft = pick([0, 0, 1, 2]);
+      stretchPlanned = Math.random() < .2; // about one walk in five includes a stretch
       doLeg(Math.random() < .5 ? -1 : 1);
     } else {
       setAct(act);
@@ -648,7 +666,12 @@
     if (cat.dataset.act !== 'walk') return;
     setAct('');
     const calm = () => !cat.dataset.act && cat.dataset.state === 'idle' && !isOpen && !running && !drag;
-    if (strollLeft > 0) {
+    if (stretchPlanned && calm()) {
+      stretchPlanned = false;
+      const dir = Number(cat.dataset.dir);
+      setAct('wstretch');
+      setTimeout(() => { if (cat.dataset.act === 'wstretch') { setAct(''); doLeg(dir); } }, 2700);
+    } else if (strollLeft > 0) {
       strollLeft--;
       const dir = Number(cat.dataset.dir);
       // Stop and sit for a moment, then carry on (usually the same way).
