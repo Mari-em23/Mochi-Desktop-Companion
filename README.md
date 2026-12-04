@@ -18,7 +18,8 @@ Mochi is a small always-on-top Electron app. It has no accounts and makes no net
 
 **Personality**
 - Eyes follow your cursor
-- Click for hearts, hold to pet (purring), drag to pick up, shake for a dizzy reaction
+- Click for hearts, hold to pet (purring), drag to pick up, shake it for a dizzy reaction
+- Whip your cursor around and Mochi gets cartoon-dizzy: spiral eyes and circling stars
 - Idle behaviors: yawning, grooming, stretching, chasing its tail
 - Strolls across the screen on a real side-view walk cycle: it eases in and out, pauses to sit, and washes itself afterwards (turn this off with "Wander around")
 - Moods by time of day: lively in the morning, sleepy at night

@@ -108,12 +108,16 @@
   .ear-l { animation: twitch 7s ease-in-out infinite; }
   @keyframes twitch { 0%, 90%, 100% { transform: rotate(0); } 93% { transform: rotate(-9deg); } 96% { transform: rotate(3deg); } }
 
-  .eyes-closed, .eyes-happy, .mouth-o, .paw-up, .zzz, .spark, .acc, .patch { display: none; }
+  .eyes-closed, .eyes-happy, .eyes-dizzy, .mouth-o, .mouth-wavy, .dstars, .paw-up, .zzz, .spark, .acc, .patch { display: none; }
   .zzz, .spark { font-size: 18px; font-weight: 700; }
   .zzz { fill: #8A7A9B; } .spark { fill: var(--rose); }
   body[data-fur="calico"] .patch { display: inline; }
 
   #cat[data-face="closed"] .eyes-open, #cat[data-face="happy"] .eyes-open { display: none; }
+  #cat[data-face="dizzy"] .eyes-open { display: none; }
+  #cat[data-face="dizzy"] .eyes-dizzy { display: inline; }
+  #cat[data-mouth="wavy"] .mouth { display: none; }
+  #cat[data-mouth="wavy"] .mouth-wavy { display: inline; }
   #cat[data-face="closed"] .eyes-closed { display: inline; }
   #cat[data-face="happy"] .eyes-happy { display: inline; }
   #cat[data-face="wow"] .eye { animation: none; transform: scale(1.2); }
@@ -174,6 +178,25 @@
   @keyframes steam { 0% { opacity: 0; transform: translateY(4px); } 40% { opacity: .85; } 100% { opacity: 0; transform: translateY(-8px); } }
   @keyframes sleepyblink { 0%, 86%, 100% { transform: scaleY(.55); } 92% { transform: scaleY(.1); } }
   #cat[data-sleepy="1"][data-state="idle"] .eye { animation: sleepyblink 6s infinite; }
+
+  /* Dizzy: spiral eyes, wobbling head, stars circling above it */
+  .spiral { transform-box: fill-box; transform-origin: center; animation: spin .9s linear infinite; }
+  .dstar { transform: translate(148px, 24px); animation: orbit 1.2s linear infinite; }
+  .dstar.d2 { animation-delay: -.4s; } .dstar.d3 { animation-delay: -.8s; }
+  @keyframes orbit {
+    0% { transform: translate(148px, 24px); } 8.33% { transform: translate(141.6px, 30.5px); }
+    16.67% { transform: translate(124px, 35.3px); } 25% { transform: translate(100px, 37px); }
+    33.33% { transform: translate(76px, 35.3px); } 41.67% { transform: translate(58.4px, 30.5px); }
+    50% { transform: translate(52px, 24px); } 58.33% { transform: translate(58.4px, 17.5px); }
+    66.67% { transform: translate(76px, 12.7px); } 75% { transform: translate(100px, 11px); }
+    83.33% { transform: translate(124px, 12.7px); } 91.67% { transform: translate(141.6px, 17.5px); }
+    100% { transform: translate(148px, 24px); }
+  }
+  #cat[data-state="dizzy"] .dstars { display: inline; }
+  #cat[data-state="dizzy"] .head { animation: dizzyhead 1.4s ease-in-out infinite; }
+  @keyframes dizzyhead { 0%, 100% { transform: rotate(-6deg) translateX(-3px); } 50% { transform: rotate(6deg) translateX(3px); } }
+  #cat[data-state="dizzy"] { transform-origin: 50% 100%; animation: sway 1.1s ease-in-out infinite; }
+  @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 </style>
@@ -284,12 +307,18 @@
           </g>
         </g>
         <g class="eyes-closed line-s" fill="none" stroke-width="3" stroke-linecap="round"><path d="M66 90 q10 9 20 0"/><path d="M114 90 q10 9 20 0"/></g>
+        <g class="eyes-dizzy">
+          <ellipse cx="76" cy="88" rx="11" ry="13" fill="#fff"/><ellipse cx="124" cy="88" rx="11" ry="13" fill="#fff"/>
+          <path class="spiral" d="M76 88 a2 2 0 0 1 4 0 a4 4 0 0 1 -8 0 a6 6 0 0 1 12 0 a8 8 0 0 1 -16 0" fill="none" stroke="#3B2B2B" stroke-width="1.8" stroke-linecap="round"/>
+          <path class="spiral" d="M124 88 a2 2 0 0 1 4 0 a4 4 0 0 1 -8 0 a6 6 0 0 1 12 0 a8 8 0 0 1 -16 0" fill="none" stroke="#3B2B2B" stroke-width="1.8" stroke-linecap="round"/>
+        </g>
         <g class="eyes-happy line-s" fill="none" stroke-width="3" stroke-linecap="round"><path d="M66 94 q10 -11 20 0"/><path d="M114 94 q10 -11 20 0"/></g>
 
         <ellipse class="blush" cx="58" cy="106" rx="10" ry="6" opacity=".6"/>
         <ellipse class="blush" cx="142" cy="106" rx="10" ry="6" opacity=".6"/>
         <path d="M95 100 h10 l-5 6 z" fill="#E9788B" stroke="#E9788B" stroke-width="1.5" stroke-linejoin="round"/>
         <g class="mouth line-s" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M100 106 v3 M100 109 q-6 6 -12 1 M100 109 q6 6 12 1"/></g>
+        <path class="mouth-wavy line-s" d="M86 113 q4 -5 7 0 t7 0 t7 0 t7 0" fill="none" stroke-width="2.2" stroke-linecap="round"/>
         <ellipse class="mouth-o" cx="100" cy="116" rx="6" ry="8" fill="#7A2E3E"/>
         <g class="line-s" stroke-width="1.6" stroke-linecap="round" opacity=".5"><path d="M44 98 L22 92 M44 106 L22 108 M156 98 L178 92 M156 106 L178 108"/></g>
 
@@ -303,6 +332,9 @@
         <g class="acc acc-nightcap"><path d="M78 46 Q80 6 126 36 Q104 28 122 46 Z" fill="#6E7FD8"/><circle cx="96" cy="30" r="2" fill="#fff"/><circle cx="108" cy="38" r="1.6" fill="#fff"/><rect x="76" y="40" width="50" height="10" rx="5" fill="#DDE3FF"/><circle cx="127" cy="37" r="6" fill="#fff"/></g>
       </g>
 
+      <g class="dstars">
+        <g class="dstar d1"><polygon points="0,-6 1.8,-1.9 5.7,-1.9 2.6,0.7 3.5,4.9 0,2.4 -3.5,4.9 -2.6,0.7 -5.7,-1.9 -1.8,-1.9" fill="#FFC94D"/></g><g class="dstar d2"><polygon points="0,-6 1.8,-1.9 5.7,-1.9 2.6,0.7 3.5,4.9 0,2.4 -3.5,4.9 -2.6,0.7 -5.7,-1.9 -1.8,-1.9" fill="#FFC94D"/></g><g class="dstar d3"><polygon points="0,-6 1.8,-1.9 5.7,-1.9 2.6,0.7 3.5,4.9 0,2.4 -3.5,4.9 -2.6,0.7 -5.7,-1.9 -1.8,-1.9" fill="#FFC94D"/></g>
+      </g>
       <g class="collar"><path d="M72 130 Q100 148 128 130" fill="none" stroke="#E9788B" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="142" r="6.5" fill="#FFD36B" stroke="#E0A93A" stroke-width="1.5"/><path d="M97 143 h6" stroke="#E0A93A" stroke-width="1.5" stroke-linecap="round"/></g>
       <g class="acc acc-scarf"><path d="M64 128 Q100 150 136 128 L138 142 Q100 164 62 142 Z" fill="#5BA8D8"/><rect x="118" y="142" width="15" height="32" rx="5" fill="#5BA8D8"/><path d="M118 152 h15 M118 162 h15" stroke="#fff" stroke-width="3" opacity=".8"/></g>
       <g class="mug">
@@ -469,7 +501,8 @@
   function refreshFace() {
     const s = cat.dataset.state, a = cat.dataset.act;
     let face = 'open', mouth = '';
-    if (s === 'sleep') face = 'closed';
+    if (s === 'dizzy') { face = 'dizzy'; mouth = 'wavy'; }
+    else if (s === 'sleep') face = 'closed';
     else if (s === 'surprised') { face = 'wow'; mouth = 'o'; }
     else if (['party', 'pet', 'held'].includes(s) || ['groom', 'yawn', 'stretch'].includes(a)) face = 'happy';
     if (a === 'yawn') mouth = 'o';
@@ -625,6 +658,16 @@
       setTimeout(() => { if (cat.dataset.act === 'groom') setAct(''); }, 2400);
     }
   });
+  // Cartoon dizzy spell, triggered by main.js when the cursor whips around. No speech bubble.
+  let dizzyTimer;
+  function dizzy() {
+    if (['sleep', 'held', 'pet', 'surprised', 'dizzy'].includes(cat.dataset.state)) return;
+    if (cat.dataset.act === 'walk') window.mochi.stopWalk();
+    setAct(''); setState('dizzy');
+    clearTimeout(dizzyTimer);
+    dizzyTimer = setTimeout(() => { if (cat.dataset.state === 'dizzy') restState(); }, 3200);
+  }
+  window.mochi.on('dizzy', dizzy);
   window.mochi.on('look', (x, y) => { cat.style.setProperty('--lx', x); cat.style.setProperty('--ly', y); });
   window.mochi.on('toggle-panel', () => { wake(); togglePanel(); });
 

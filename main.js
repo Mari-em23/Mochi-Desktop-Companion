@@ -109,11 +109,42 @@ ipcMain.on('walk', (_e, dir, distance) => {
 });
 ipcMain.on('walk-stop', stopWalk);
 
-// ---------- Eyes follow the cursor ----------
+// ---------- Eyes follow the cursor, and the cat gets dizzy if it whips around ----------
+const DIZZY_PATH = 2400;      // pixels of cursor travel within the window below...
+const DIZZY_REVERSALS = 3;    // ...with at least this many sharp direction changes
+const DIZZY_WINDOW_MS = 1500;
+const DIZZY_COOLDOWN_MS = 6000;
+let trail = [];
+let dizzyUntil = 0;
+
+function checkDizzy(p) {
+  const now = Date.now();
+  trail.push({ t: now, x: p.x, y: p.y });
+  while (trail.length && now - trail[0].t > DIZZY_WINDOW_MS) trail.shift();
+  if (now < dizzyUntil || trail.length < 4) return;
+  let path = 0;
+  let reversals = 0;
+  let lastX = 0;
+  let lastY = 0;
+  for (let i = 1; i < trail.length; i++) {
+    const dx = trail[i].x - trail[i - 1].x;
+    const dy = trail[i].y - trail[i - 1].y;
+    path += Math.hypot(dx, dy);
+    if (Math.abs(dx) > 30) { const sx = Math.sign(dx); if (lastX && sx !== lastX) reversals++; lastX = sx; }
+    if (Math.abs(dy) > 30) { const sy = Math.sign(dy); if (lastY && sy !== lastY) reversals++; lastY = sy; }
+  }
+  if (path > DIZZY_PATH && reversals >= DIZZY_REVERSALS) {
+    dizzyUntil = now + DIZZY_COOLDOWN_MS;
+    trail = [];
+    win.webContents.send('dizzy');
+  }
+}
+
 let lastLook = '';
 setInterval(() => {
   if (!win || win.isDestroyed()) return;
   const p = screen.getCursorScreenPoint();
+  checkDizzy(p);
   const b = win.getBounds();
   const cx = b.x + b.width / 2;
   const cy = b.y + b.height - 150; // roughly where the cat's face is

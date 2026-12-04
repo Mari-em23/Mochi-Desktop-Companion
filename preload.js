@@ -1,6 +1,6 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-const INCOMING = new Set(['look', 'toggle-panel', 'walk-start', 'walk-end']);
+const INCOMING = new Set(['look', 'toggle-panel', 'walk-start', 'walk-end', 'dizzy']);
 
 contextBridge.exposeInMainWorld('mochi', {
   loadStore: () => ipcRenderer.invoke('store-load'),
