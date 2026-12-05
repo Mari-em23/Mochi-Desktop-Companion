@@ -97,4 +97,4 @@ build/       app icon
 
 ## License
 
-MIT, see [LICENSE](LICENSE). Replace "Your Name" in `LICENSE` and `package.json` with your own.
+MIT, see [LICENSE](LICENSE). 
