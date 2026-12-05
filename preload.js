@@ -7,7 +7,7 @@ contextBridge.exposeInMainWorld('mochi', {
   saveStore: (data) => ipcRenderer.send('store-save', data),
   setOpen: (isOpen) => ipcRenderer.send('set-open', isOpen),
   dragBy: (dx, dy) => ipcRenderer.send('drag-by', dx, dy),
-  walk: (dir, distance) => ipcRenderer.send('walk', dir, distance),
+  walk: (dir, distance, mode) => ipcRenderer.send('walk', dir, distance, mode),
   stopWalk: () => ipcRenderer.send('walk-stop'),
   getStartup: () => ipcRenderer.invoke('startup-get'),
   setStartup: (on) => ipcRenderer.send('startup-set', on),

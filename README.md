@@ -24,8 +24,10 @@ Mochi is a small always-on-top Electron app. It has no accounts and makes no net
 - Strolls across the screen on a real side-view walk cycle: it eases in and out, pauses to sit, and washes itself afterwards (turn this off with "Wander around")
 - Moods by time of day: lively in the morning, sleepy at night
 - Rename it, choose a personality (sweet, sassy, calm), and add your own sayings
+- Choose a cat or a bunny (Style tab). The bunny hops instead of walking and has its own habits: twitching its nose, flicking its ears, chewing, and doing little happy jumps
 
 **Looks**
+- Animal: cat or bunny, both in every fur color and accessory
 - Fur: peach, grey, black, white, calico
 - Accessories: bow, party hat, glasses, scarf, Santa hat, witch hat, night cap
 - Seasonal outfits (Santa hat in December, witch hat in late October)

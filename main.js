@@ -74,7 +74,7 @@ function stopWalk() {
   if (win && !win.isDestroyed()) win.webContents.send('walk-end');
 }
 
-ipcMain.on('walk', (_e, dir, distance) => {
+ipcMain.on('walk', (_e, dir, distance, mode) => {
   if (!win || walkTimer) return;
   const b = win.getBounds();
   const area = screen.getDisplayMatching(b).workArea;
@@ -88,23 +88,47 @@ ipcMain.on('walk', (_e, dir, distance) => {
     return;
   }
   const target = dir > 0 ? Math.min(maxX, b.x + distance) : Math.max(minX, b.x - distance);
-  // Speed varies per walk, and the cat eases in and out instead of sliding at a fixed pace.
-  const speed = 85 + Math.random() * 45; // pixels per second
-  const duration = (Math.abs(target - b.x) / speed) * 1000;
-  win.webContents.send('walk-start', dir, speed);
-  const A = 0.15; // fraction of the walk spent speeding up, and again slowing down
-  const vmax = 1 / (1 - A);
-  const ease = (u) =>
-    u < A ? (vmax * u * u) / (2 * A)
-    : u < 1 - A ? vmax * (A / 2 + (u - A))
-    : 1 - (vmax * (1 - u) * (1 - u)) / (2 * A);
+  const dist = Math.abs(target - b.x);
   const y = b.y;
+  let duration;
+  let position;
+
+  if (mode === 'hop') {
+    // A bunny moves in hops: crouch, leap, land, repeat. It only travels while airborne,
+    // from 10% to 72% of each hop, which is what the hop animation in index.html assumes.
+    const HOP_MS = 520;
+    const HOP_LEN = 44; // pixels per hop
+    const hops = Math.max(1, Math.round(dist / HOP_LEN));
+    const len = dist / hops;
+    duration = hops * HOP_MS;
+    win.webContents.send('walk-start', dir, 0, 'hop', HOP_MS / 1000);
+    position = (t) => {
+      const k = Math.min(hops - 1, Math.floor(t / HOP_MS));
+      const u = (t - k * HOP_MS) / HOP_MS;
+      const m = u < 0.1 ? 0 : u < 0.72 ? (u - 0.1) / 0.62 : 1;
+      return b.x + dir * len * (k + Math.min(1, m));
+    };
+  } else {
+    // Speed varies per walk, and the cat eases in and out instead of sliding at a fixed pace.
+    const speed = 85 + Math.random() * 45; // pixels per second
+    duration = (dist / speed) * 1000;
+    win.webContents.send('walk-start', dir, speed, 'walk', 0);
+    const A = 0.15; // fraction of the walk spent speeding up, and again slowing down
+    const vmax = 1 / (1 - A);
+    const ease = (u) =>
+      u < A ? (vmax * u * u) / (2 * A)
+      : u < 1 - A ? vmax * (A / 2 + (u - A))
+      : 1 - (vmax * (1 - u) * (1 - u)) / (2 * A);
+    position = (t) => b.x + (target - b.x) * ease(t / duration);
+  }
+
   const t0 = Date.now();
   walkTimer = setInterval(() => {
-    const u = Math.min(1, (Date.now() - t0) / duration);
-    const x = Math.round(b.x + (target - b.x) * ease(u));
+    const t = Date.now() - t0;
+    const done = t >= duration;
+    const x = Math.round(done ? target : position(t));
     win.setBounds({ x, y, width: currentSize.width, height: currentSize.height });
-    if (u >= 1) stopWalk();
+    if (done) stopWalk();
   }, 16);
 });
 ipcMain.on('walk-stop', stopWalk);

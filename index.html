@@ -213,6 +213,61 @@
   #cat[data-state="dizzy"] { transform-origin: 50% 100%; animation: sway 1.1s ease-in-out infinite; }
   @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
+  /* Bunny: long ears, cotton tail, buck teeth, and hops instead of walking */
+  .seg { display: flex; gap: 4px; }
+  .bun-only, .bwalk { display: none; }
+  #cat[data-animal="bunny"] .bun-only { display: inline; }
+  #cat[data-animal="bunny"] .cat-only { display: none; }
+  #cat[data-animal="bunny"] .walk { display: none !important; }
+  #cat[data-animal="bunny"][data-act="walk"] .bwalk { display: inline; }
+  #cat[data-mouth="o"] .teeth, #cat[data-mouth="wavy"] .teeth { display: none; }
+  #cat[data-dir="-1"] .bwalk { transform: scaleX(-1); transform-origin: 100px 96px; }
+  body[data-fur="calico"] .bear-l .fur { fill: #E9A15F; }
+  body[data-fur="calico"] .bear-r .fur { fill: #4A3B38; }
+  .bear { transform-box: fill-box; transform-origin: 50% 100%; }
+  #cat[data-animal="bunny"] .bear-l { animation: btwitch 7s ease-in-out infinite; }
+  @keyframes btwitch { 0%, 88%, 100% { transform: rotate(0); } 91% { transform: rotate(-12deg); } 94% { transform: rotate(4deg); } }
+  .ctail { transform-box: fill-box; transform-origin: center; animation: cwiggle 3s ease-in-out infinite; }
+  @keyframes cwiggle { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08) translateX(1px); } }
+  .nose, .whisk { transform-box: fill-box; transform-origin: center; }
+  #cat[data-act="twitch"] .nose { animation: nosewig .25s ease-in-out 7; }
+  #cat[data-act="twitch"] .whisk { animation: whiskwig .25s ease-in-out 7; }
+  @keyframes nosewig { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25, .8); } }
+  @keyframes whiskwig { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(1.3); } }
+  #cat[data-act="earflick"] .bear-l { animation: flick .5s ease-in-out 2; }
+  #cat[data-act="earflick"] .bear-r { animation: flick .5s ease-in-out .25s 2; }
+  @keyframes flick { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-22deg); } 70% { transform: rotate(6deg); } }
+  #cat[data-act="chew"] .mouth, #cat[data-act="chew"] .teeth { transform-box: fill-box; transform-origin: 50% 0; animation: chew .3s ease-in-out infinite; }
+  #cat[data-act="chew"] .blush { transform-box: fill-box; transform-origin: center; animation: cheek .3s ease-in-out infinite; }
+  @keyframes chew { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.6); } }
+  @keyframes cheek { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18, 1.12); } }
+  #cat[data-act="binky"] { transform-origin: 50% 100%; animation: binky .95s ease-in-out 2; }
+  @keyframes binky {
+    0%, 100% { transform: translateY(0) scale(1.03, .96); } 35% { transform: translateY(-30px) rotate(9deg) scale(.97, 1.04); }
+    65% { transform: translateY(-12px) rotate(-6deg); } 85% { transform: translateY(0) scale(1.04, .95); }
+  }
+  /* The hop: crouch, leap (10% to 72% of the cycle, matching main.js), land, settle */
+  .bhop { transform-origin: 96px 182px; }
+  .bhind { transform-origin: 64px 152px; }
+  .bfront { transform-box: fill-box; transform-origin: 50% 0; }
+  .bshadow { transform-box: fill-box; transform-origin: center; }
+  #cat[data-animal="bunny"][data-act="walk"] .bhop { animation: bhop var(--hop, .52s) ease-in-out infinite; }
+  #cat[data-animal="bunny"][data-act="walk"] .bhind { animation: bhind var(--hop, .52s) ease-in-out infinite; }
+  #cat[data-animal="bunny"][data-act="walk"] .bfront { animation: bfront var(--hop, .52s) ease-in-out infinite; }
+  #cat[data-animal="bunny"][data-act="walk"] .bwalk .bear { animation: bflop var(--hop, .52s) ease-in-out infinite; }
+  #cat[data-animal="bunny"][data-act="walk"] .bshadow { animation: bshadow var(--hop, .52s) ease-in-out infinite; }
+  @keyframes bhop {
+    0%, 10% { transform: translateY(0) scale(1.05, .93) rotate(0); }
+    42% { transform: translateY(-30px) scale(.97, 1.05) rotate(-6deg); }
+    72% { transform: translateY(0) scale(1.05, .93) rotate(5deg); }
+    86% { transform: translateY(0) scale(1, 1) rotate(0); }
+    100% { transform: translateY(0) scale(1.05, .93) rotate(0); }
+  }
+  @keyframes bhind { 0%, 10% { transform: rotate(0); } 25%, 55% { transform: rotate(32deg); } 72% { transform: rotate(-8deg); } 86%, 100% { transform: rotate(0); } }
+  @keyframes bfront { 0%, 10% { transform: rotate(0); } 25%, 55% { transform: rotate(-36deg); } 72% { transform: rotate(8deg); } 86%, 100% { transform: rotate(0); } }
+  @keyframes bflop { 0%, 10% { transform: rotate(0); } 30%, 55% { transform: rotate(-16deg); } 72% { transform: rotate(8deg); } 86%, 100% { transform: rotate(0); } }
+  @keyframes bshadow { 0%, 10% { transform: scale(1); opacity: .13; } 42% { transform: scale(.7); opacity: .07; } 72%, 100% { transform: scale(1); opacity: .13; } }
+
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 </style>
 </head>
@@ -254,6 +309,7 @@
     </div>
 
     <div class="view" data-view="style" hidden>
+      <div class="row"><span>Animal</span><div class="seg" id="animals"><button data-animal="cat">Cat</button><button data-animal="bunny">Bunny</button></div></div>
       <div class="row"><label for="nameInput">Name</label><input id="nameInput" type="text" maxlength="16" data-set="name" style="width:150px" autocomplete="off"></div>
       <div class="row"><label for="tone">Personality</label>
         <select id="tone" data-set="tone"><option value="sweet">Sweet</option><option value="sassy">Sassy</option><option value="calm">Calm</option></select></div>
@@ -284,10 +340,11 @@
   </section>
 
   <svg id="cat" data-state="idle" data-act="" data-face="open" data-mouth="" data-dir="1" data-acc="none" viewBox="0 0 200 192" width="230" height="221" role="img" aria-label="Mochi the cat">
-    <defs><clipPath id="headclip"><ellipse cx="100" cy="85" rx="62" ry="50"/></clipPath><clipPath id="headclip2"><ellipse cx="146" cy="96" rx="34" ry="30"/></clipPath><clipPath id="bodyclip"><ellipse cx="92" cy="128" rx="46" ry="26"/></clipPath></defs>
+    <defs><clipPath id="headclip"><ellipse cx="100" cy="85" rx="62" ry="50"/></clipPath><clipPath id="headclip2"><ellipse cx="146" cy="96" rx="34" ry="30"/></clipPath><clipPath id="headclip3"><ellipse cx="146" cy="96" rx="32" ry="28"/></clipPath><clipPath id="bbodyclip"><ellipse cx="88" cy="128" rx="42" ry="27"/></clipPath><clipPath id="bodyclip"><ellipse cx="92" cy="128" rx="46" ry="26"/></clipPath></defs>
     <g class="flip">
      <g class="sit">
-      <g class="tail"><path class="deep-s" d="M134 162 C176 168 184 120 164 108" fill="none" stroke-width="15" stroke-linecap="round"/></g>
+      <g class="tail cat-only"><path class="deep-s" d="M134 162 C176 168 184 120 164 108" fill="none" stroke-width="15" stroke-linecap="round"/></g>
+      <g class="bun-only ctail"><circle cx="138" cy="156" r="12" fill="#fff" stroke="#E4D9CF" stroke-width="1.5"/><circle cx="144" cy="151" r="4" fill="#fff"/></g>
       <g class="body">
         <ellipse class="fur" cx="100" cy="152" rx="36" ry="30"/>
         <ellipse class="belly" cx="100" cy="160" rx="22" ry="20"/>
@@ -296,20 +353,22 @@
         <path d="M74 180 v5 M80 181 v5 M86 180 v5 M114 180 v5 M120 181 v5 M126 180 v5" stroke="#F4A3B3" stroke-width="1.8" stroke-linecap="round"/>
       </g>
       <g class="head">
-        <g class="ear-l">
+        <g class="ear-l cat-only">
           <path class="fur fur-s" d="M46 66 L52 14 L92 44 Z" stroke-width="4" stroke-linejoin="round"/>
           <path class="inner" d="M56 54 L58 28 L78 44 Z"/>
         </g>
-        <g class="ear-r">
+        <g class="ear-r cat-only">
           <path class="fur fur-s" d="M154 66 L148 14 L108 44 Z" stroke-width="4" stroke-linejoin="round"/>
           <path class="inner" d="M144 54 L142 28 L122 44 Z"/>
         </g>
+        <g class="bun-only bear bear-l"><ellipse class="fur" cx="72" cy="30" rx="13" ry="30" transform="rotate(-9 74 58)"/><ellipse class="inner" cx="72" cy="33" rx="6.5" ry="22" transform="rotate(-9 74 58)"/></g>
+        <g class="bun-only bear bear-r"><ellipse class="fur" cx="128" cy="30" rx="13" ry="30" transform="rotate(9 126 58)"/><ellipse class="inner" cx="128" cy="33" rx="6.5" ry="22" transform="rotate(9 126 58)"/></g>
         <ellipse class="fur" cx="100" cy="85" rx="62" ry="50"/>
         <g class="patch" clip-path="url(#headclip)">
           <ellipse cx="52" cy="62" rx="30" ry="26" fill="#E9A15F"/>
           <ellipse cx="148" cy="100" rx="26" ry="22" fill="#4A3B38"/>
         </g>
-        <g class="deep-s" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M100 40 v12"/><path d="M88 42 l3 10"/><path d="M112 42 l-3 10"/></g>
+        <g class="deep-s cat-only" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M100 40 v12"/><path d="M88 42 l3 10"/><path d="M112 42 l-3 10"/></g>
 
         <g class="eyes-open">
           <g class="eye">
@@ -331,11 +390,12 @@
 
         <ellipse class="blush" cx="58" cy="106" rx="10" ry="6" opacity=".6"/>
         <ellipse class="blush" cx="142" cy="106" rx="10" ry="6" opacity=".6"/>
-        <path d="M95 100 h10 l-5 6 z" fill="#E9788B" stroke="#E9788B" stroke-width="1.5" stroke-linejoin="round"/>
+        <path class="nose" d="M95 100 h10 l-5 6 z" fill="#E9788B" stroke="#E9788B" stroke-width="1.5" stroke-linejoin="round"/>
         <g class="mouth line-s" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M100 106 v3 M100 109 q-6 6 -12 1 M100 109 q6 6 12 1"/></g>
         <path class="mouth-wavy line-s" d="M86 113 q4 -5 7 0 t7 0 t7 0 t7 0" fill="none" stroke-width="2.2" stroke-linecap="round"/>
         <ellipse class="mouth-o" cx="100" cy="116" rx="6" ry="8" fill="#7A2E3E"/>
-        <g class="line-s" stroke-width="1.6" stroke-linecap="round" opacity=".5"><path d="M44 98 L22 92 M44 106 L22 108 M156 98 L178 92 M156 106 L178 108"/></g>
+        <g class="bun-only teeth"><rect x="96.4" y="110" width="3.6" height="7" rx="1.2" fill="#fff" stroke="#E4D9CF" stroke-width=".8"/><rect x="100" y="110" width="3.6" height="7" rx="1.2" fill="#fff" stroke="#E4D9CF" stroke-width=".8"/></g>
+        <g class="line-s whisk" stroke-width="1.6" stroke-linecap="round" opacity=".5"><path d="M44 98 L22 92 M44 106 L22 108 M156 98 L178 92 M156 106 L178 108"/></g>
 
         <g class="paw-up"><ellipse class="belly" cx="66" cy="104" rx="12" ry="10"/><path d="M61 101 v4 M66 100 v5 M71 101 v4" stroke="#F4A3B3" stroke-width="1.6" stroke-linecap="round"/></g>
 
@@ -393,6 +453,41 @@
       <g class="leg a bl"><rect class="fur" x="62" y="134" width="11" height="42" rx="5.5"/><ellipse class="belly" cx="67.5" cy="177" rx="8.5" ry="5.5"/></g>
       <g class="leg b fl"><rect class="fur" x="114" y="134" width="11" height="42" rx="5.5"/><ellipse class="belly" cx="119.5" cy="177" rx="8.5" ry="5.5"/></g>
      </g></g>
+     <g class="bwalk">
+      <g class="bfit" transform="translate(-40,-21) scale(1.15)">
+       <ellipse class="bshadow" cx="92" cy="184" rx="44" ry="5" fill="#000" opacity=".13"/>
+       <g class="bhop">
+        <circle class="cotton" cx="44" cy="138" r="11" fill="#fff" stroke="#E4D9CF" stroke-width="1.5"/>
+        <g class="bfront"><rect class="deep" x="127" y="154" width="11" height="22" rx="5.5"/><ellipse class="deep" cx="132.5" cy="177" rx="8" ry="5"/></g>
+        <g transform="translate(0,14)"><ellipse class="fur" cx="88" cy="128" rx="42" ry="27"/>
+        <g class="patch" clip-path="url(#bbodyclip)"><ellipse cx="66" cy="118" rx="22" ry="16" fill="#E9A15F"/><ellipse cx="112" cy="142" rx="16" ry="12" fill="#4A3B38"/></g>
+        <ellipse class="belly" cx="94" cy="146" rx="28" ry="10"/></g>
+        <g class="bhind"><ellipse class="fur deep-s" cx="64" cy="152" rx="23" ry="21" stroke-width="1.6" stroke-opacity=".55"/><rect class="fur" x="55" y="164" width="14" height="12" rx="6" transform="rotate(8 60 164)"/><ellipse class="fur deep-s" cx="58" cy="175" rx="22" ry="6.5" stroke-width="1.4" stroke-opacity=".55"/></g>
+        <g class="bfront"><rect class="fur" x="113" y="154" width="11" height="22" rx="5.5"/><ellipse class="belly" cx="118.5" cy="177" rx="8" ry="5"/></g>
+        <g transform="translate(0,14)"><g class="whead"><g transform="translate(146 96) scale(1.35) translate(-146 -96)">
+        <g class="bear bear-f"><ellipse class="deep" cx="133" cy="54" rx="8" ry="19" transform="rotate(-17 135 74)"/></g>
+        <g class="bear bear-n bear-r"><ellipse class="fur" cx="147" cy="52" rx="9" ry="20" transform="rotate(-13 149 74)"/><ellipse class="inner" cx="147" cy="54" rx="4.4" ry="14" transform="rotate(-13 149 74)"/></g>
+        <ellipse class="fur" cx="146" cy="96" rx="32" ry="28"/>
+        <g class="patch" clip-path="url(#headclip3)"><ellipse cx="126" cy="80" rx="18" ry="16" fill="#E9A15F"/><ellipse cx="122" cy="106" rx="13" ry="11" fill="#4A3B38"/></g>
+        <g class="eye"><ellipse class="iris" cx="160" cy="94" rx="7" ry="9"/><ellipse cx="160" cy="94" rx="4.5" ry="7" fill="#1D1416"/><circle cx="162.5" cy="90" r="3" fill="#fff"/><circle cx="158" cy="98" r="1.6" fill="#fff"/></g>
+        <ellipse class="blush" cx="152" cy="109" rx="8" ry="5" opacity=".6"/>
+        <path d="M174 101 h8 l-4 5 z" fill="#E9788B" stroke="#E9788B" stroke-width="1.5" stroke-linejoin="round"/>
+        <path class="line-s" d="M178 106 v2 M178 108 q-4 4 -9 1" fill="none" stroke-width="2" stroke-linecap="round"/>
+        <rect x="175.6" y="107" width="3.4" height="6" rx="1.1" fill="#fff" stroke="#E4D9CF" stroke-width=".7"/>
+        <g class="line-s" stroke-width="1.5" stroke-linecap="round" opacity=".5"><path d="M176 105 L194 99 M176 109 L194 111"/></g>
+        <g class="scollar"><path d="M122 110 Q126 128 152 126" fill="none" stroke="#E9788B" stroke-width="6" stroke-linecap="round"/><circle cx="138" cy="130" r="5.5" fill="#FFD36B" stroke="#E0A93A" stroke-width="1.5"/></g>
+
+        <g class="sacc sacc-bow"><path d="M128 60 L112 51 L112 69 Z M128 60 L144 51 L144 69 Z" fill="#F06A8D"/><circle cx="128" cy="60" r="4.5" fill="#D6456C"/></g>
+        <g class="sacc sacc-hat"><path d="M130 72 L146 34 L162 72 Z" fill="#7BC8F5"/><circle cx="142" cy="56" r="2.5" fill="#fff"/><circle cx="151" cy="62" r="2.5" fill="#FFD36B"/><circle cx="146" cy="34" r="5.5" fill="#FFD36B"/></g>
+        <g class="sacc sacc-santa"><path d="M130 74 Q142 38 178 58 Q156 54 164 76 Z" fill="#D93A3A"/><rect x="128" y="68" width="40" height="10" rx="5" fill="#fff"/><circle cx="178" cy="58" r="6.5" fill="#fff"/></g>
+        <g class="sacc sacc-witch"><ellipse cx="146" cy="73" rx="38" ry="7" fill="#2E2A3B"/><path d="M128 73 L142 38 Q148 28 158 36 L164 73 Z" fill="#3A3350"/><rect x="128" y="63" width="36" height="7" fill="#8A5BD9"/><rect x="141" y="62" width="8" height="9" rx="2" fill="none" stroke="#FFD36B" stroke-width="2"/></g>
+        <g class="sacc sacc-nightcap"><path d="M128 76 Q130 40 172 64 Q152 56 164 78 Z" fill="#6E7FD8"/><circle cx="146" cy="54" r="2" fill="#fff"/><rect x="126" y="70" width="42" height="9" rx="4.5" fill="#DDE3FF"/><circle cx="172" cy="64" r="6" fill="#fff"/></g>
+        <g class="sacc sacc-glasses" fill="rgba(255,255,255,.2)" stroke="#7A4E2D" stroke-width="2.6"><circle cx="160" cy="94" r="12"/><path d="M148 91 L126 85" fill="none" stroke-linecap="round"/></g>
+        <g class="sacc sacc-scarf"><path d="M116 112 Q132 136 158 126 L156 138 Q132 148 114 126 Z" fill="#5BA8D8"/><rect x="108" y="128" width="12" height="26" rx="4" fill="#5BA8D8" transform="rotate(8 114 128)"/><path d="M108 138 h14 M109 146 h14" stroke="#fff" stroke-width="2.5" opacity=".8"/></g>
+        </g></g></g>
+       </g>
+      </g>
+     </g>
 
     </g>
 
@@ -414,7 +509,7 @@
   const DEFAULTS = () => ({
     notes: [{ id: 1, text: '' }], active: 1, todos: [], stats: {},
     settings: { fur: 'peach', acc: 'none', theme: 'auto', season: true, sound: true, wander: true, remind: 45,
-      name: 'Mochi', tone: 'sweet', phrases: '', cup: true, nightlook: true },
+      name: 'Mochi', tone: 'sweet', phrases: '', cup: true, nightlook: true, animal: 'cat' },
   });
   let store = DEFAULTS();
   let saveTimer;
@@ -437,7 +532,7 @@
       evening: 'Good evening! Winding down?', night: "It's late. Don't forget to rest.",
       pause: 'Paused. Take your time.', focus: "Focus time. I'll be right here.", brk: 'Break time. Stretch a little!',
       done: 'Session done! Time for a break.', streak: (n) => `Session done! ${n}-day streak.`, breakEnd: 'Break over. Ready when you are.',
-      praise: ['Nice work!', 'One down!', 'You did it!', 'Purrfect!'], dizzy: 'Whoa! Dizzy!',
+      praise: ['Nice work!', 'One down!', 'You did it!', 'Purrfect!'], praiseBunny: ['Nice work!', 'One down!', 'You did it!', 'Hop-tastic!'], dizzy: 'Whoa! Dizzy!',
       nudges: ['Time for a sip of water.', 'Stretch your shoulders for a moment.', 'Look at something far away for 20 seconds.', 'Stand up and walk around a little.'],
     },
     sassy: {
@@ -445,7 +540,7 @@
       evening: 'Still here? Fine, let us wrap up.', night: 'Go to sleep. I mean it.',
       pause: 'Paused? Already?', focus: 'Twenty-five minutes. No phone. Go.', brk: 'Break. You earned it. Barely.',
       done: 'Session done. Not bad, human.', streak: (n) => `${n} days in a row. Show-off.`, breakEnd: 'Break is over. Back to it.',
-      praise: ['Finally!', 'Look at you go.', 'Crossed off. Smug cat approves.', 'Acceptable work.'], dizzy: 'Hey! Put me down!',
+      praise: ['Finally!', 'Look at you go.', 'Crossed off. Smug cat approves.', 'Acceptable work.'], praiseBunny: ['Finally!', 'Look at you go.', 'Crossed off. Smug bunny approves.', 'Acceptable work.'], dizzy: 'Hey! Put me down!',
       nudges: ['Water. Now. Hydrate.', 'Shoulders. Drop them. Thank me later.', 'Look away from the screen. The wall is fine.', 'Stand up. Your chair will survive without you.'],
     },
     calm: {
@@ -458,6 +553,7 @@
     },
   };
   const T = () => TONES[store.settings.tone] || TONES.sweet;
+  const isBunny = () => cat.dataset.animal === 'bunny';
 
   // ---------- Time of day ----------
   const hour = () => new Date().getHours();
@@ -497,9 +593,9 @@
     if (!store.settings.sound || purr) return;
     const a = audio(), o = a.createOscillator(), lfo = a.createOscillator();
     const g = a.createGain(), lg = a.createGain(), f = a.createBiquadFilter();
-    o.type = 'sawtooth'; o.frequency.value = 48;
+    o.type = 'sawtooth'; o.frequency.value = isBunny() ? 110 : 48;
     f.type = 'lowpass'; f.frequency.value = 240;
-    g.gain.value = .05; lfo.frequency.value = 24; lg.gain.value = .05;
+    g.gain.value = .05; lfo.frequency.value = isBunny() ? 16 : 24; lg.gain.value = .05;
     lfo.connect(lg).connect(g.gain);
     o.connect(f).connect(g).connect(a.destination);
     o.start(); lfo.start();
@@ -521,7 +617,7 @@
     if (s === 'dizzy') { face = 'dizzy'; mouth = 'wavy'; }
     else if (s === 'sleep') face = 'closed';
     else if (s === 'surprised') { face = 'wow'; mouth = 'o'; }
-    else if (['party', 'pet', 'held'].includes(s) || ['groom', 'yawn', 'stretch'].includes(a)) face = 'happy';
+    else if (['party', 'pet', 'held'].includes(s) || ['groom', 'yawn', 'stretch', 'binky'].includes(a)) face = 'happy';
     if (a === 'yawn') mouth = 'o';
     cat.dataset.face = face; cat.dataset.mouth = mouth;
   }
@@ -532,8 +628,9 @@
   function wake() {
     lastActive = Date.now();
     if (cat.dataset.state === 'sleep') {
-      setState('idle'); setAct('stretch');
-      setTimeout(() => { if (cat.dataset.act === 'stretch') setAct(''); }, 2000);
+      const wakeAct = isBunny() ? 'earflick' : 'stretch';
+      setState('idle'); setAct(wakeAct);
+      setTimeout(() => { if (cat.dataset.act === wakeAct) setAct(''); }, 2000);
     }
   }
 
@@ -559,7 +656,8 @@
 
   function celebrate() {
     setState('party'); fx(['★', '✦', '♥'], 7); sounds.done();
-    say(pick(T().praise), 3000);
+    const t = T();
+    say(pick(isBunny() && t.praiseBunny ? t.praiseBunny : t.praise), 3000);
     setTimeout(() => { if (cat.dataset.state === 'party') restState(); }, 2200);
   }
 
@@ -634,11 +732,11 @@
   let strollLeft = 0, stretchPlanned = false, walkGuard;
   function doLeg(dir) {
     cat.dataset.dir = dir; setAct('walk');
-    window.mochi.walk(dir, rand(140, 420));
+    window.mochi.walk(dir, rand(140, 420), isBunny() ? 'hop' : 'walk');
     clearTimeout(walkGuard);
     walkGuard = setTimeout(() => { if (cat.dataset.act === 'walk') setAct(''); }, 15000);
   }
-  const ACT_MS = { yawn: 1800, groom: 2400, stretch: 2000, spin: 1800 };
+  const ACT_MS = { yawn: 1800, groom: 2400, stretch: 2000, spin: 1800, twitch: 1900, earflick: 1100, chew: 2600, binky: 1950 };
   function scheduleIdle() {
     setTimeout(() => { idleAct(); scheduleIdle(); }, rand(8000, 18000) / energy());
   }
@@ -652,23 +750,25 @@
     const WALK_CHANCE = 0.15;
     const r = Math.random();
     let act = null;
-    const fidgets = ['yawn', 'groom', 'stretch', 'spin'];
+    // Bunnies have their own little habits and none of the cat ones (no stretching, washing or tail chasing).
+    const fidgets = isBunny() ? ['twitch', 'earflick', 'chew', 'binky'] : ['yawn', 'groom', 'stretch', 'spin'];
     if (!store.settings.wander) act = pick(fidgets);
     else if (r < WALK_CHANCE) act = 'walk';
     else if (r < WALK_CHANCE + 0.5) act = pick(fidgets);
     if (!act) return;
     if (act === 'walk') {
       strollLeft = pick([0, 0, 1, 2]);
-      stretchPlanned = Math.random() < .2; // about one walk in five includes a stretch
+      stretchPlanned = !isBunny() && Math.random() < .2; // about one cat walk in five includes a stretch
       doLeg(Math.random() < .5 ? -1 : 1);
     } else {
       setAct(act);
       setTimeout(() => { if (cat.dataset.act === act) setAct(''); }, ACT_MS[act]);
     }
   }
-  window.mochi.on('walk-start', (dir, speed) => {
+  window.mochi.on('walk-start', (dir, speed, mode, period) => {
     cat.dataset.dir = dir;
-    cat.style.setProperty('--gait', (70 / speed).toFixed(2) + 's'); // slower walk, slower legs
+    if (mode === 'hop') cat.style.setProperty('--hop', period + 's');
+    else cat.style.setProperty('--gait', (70 / speed).toFixed(2) + 's'); // slower walk, slower legs
   });
   window.mochi.on('walk-end', () => {
     if (cat.dataset.act !== 'walk') return;
@@ -685,8 +785,9 @@
       // Stop and sit for a moment, then carry on (usually the same way).
       setTimeout(() => { if (calm()) doLeg(Math.random() < .6 ? dir : -dir); else strollLeft = 0; }, rand(1200, 3200));
     } else if (Math.random() < .5) {
-      setAct('groom'); // cats wash after a walk
-      setTimeout(() => { if (cat.dataset.act === 'groom') setAct(''); }, 2400);
+      const after = isBunny() ? 'twitch' : 'groom'; // a cat washes, a bunny sniffs the air
+      setAct(after);
+      setTimeout(() => { if (cat.dataset.act === after) setAct(''); }, ACT_MS[after]);
     }
   });
   // Cartoon dizzy spell, triggered by main.js when the cursor whips around. No speech bubble.
@@ -840,10 +941,18 @@
     }
     cat.dataset.acc = acc;
     const name = (s.name || '').trim() || 'Mochi';
-    $('#catName').textContent = name; document.title = name; cat.setAttribute('aria-label', `${name} the cat`);
+    $('#catName').textContent = name; document.title = name; cat.dataset.animal = s.animal === 'bunny' ? 'bunny' : 'cat';
+    cat.setAttribute('aria-label', `${name} the ${cat.dataset.animal}`);
+    $$('#animals button').forEach((b) => b.classList.toggle('on', b.dataset.animal === cat.dataset.animal));
     $$('#furs button').forEach((b) => b.classList.toggle('on', b.dataset.fur === s.fur));
   }
   function bindSettings() {
+    $$('#animals button').forEach((b) => b.addEventListener('click', () => {
+      if (store.settings.animal === b.dataset.animal) return;
+      store.settings.animal = b.dataset.animal;
+      window.mochi.stopWalk(); strollLeft = 0; stretchPlanned = false; setAct('');
+      persist(); applySettings(); sounds.pop(); fx(['♥'], 3);
+    }));
     $$('#furs button').forEach((b) => b.addEventListener('click', () => { store.settings.fur = b.dataset.fur; persist(); applySettings(); sounds.pop(); }));
     $$('[data-set]').forEach((el) => {
       const k = el.dataset.set;
