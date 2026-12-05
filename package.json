@@ -4,7 +4,7 @@
   "description": "Mochi, a cute desktop cat with a notepad, to-do list, focus timer and stats",
   "main": "main.js",
   "license": "MIT",
-  "author": "Your Name",
+  "author": "Mariem Ben Tamansourt",
   "keywords": [
     "electron",
     "desktop-pet",
