@@ -1,6 +1,6 @@
 {
   "name": "desk-mochi",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Mochi, a cute desktop cat with a notepad, to-do list, focus timer and stats",
   "main": "main.js",
   "license": "MIT",
