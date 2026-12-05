@@ -213,6 +213,27 @@
   #cat[data-state="dizzy"] { transform-origin: 50% 100%; animation: sway 1.1s ease-in-out infinite; }
   @keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 
+  /* Bunny, storybook style: outlines, blue eyes, white muzzle, open smile, holds a carrot */
+  /* No dark outlines. Only thin, soft lines where the body, haunches, arms and paws overlap. */
+  #cat[data-animal="bunny"] .bbody .fur, #cat[data-animal="bunny"] .bbody .belly, #cat[data-animal="bunny"] .barms .fur {
+    stroke: var(--fur-deep); stroke-opacity: .55; stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
+  }
+  #cat[data-animal="bunny"] .sit .head .patch, #cat[data-animal="bunny"] .sit .muzzle { clip-path: url(#bheadclip); }
+  #cat[data-animal="bunny"] .bwalk .muzzle { clip-path: url(#bwheadclip); }
+  body[data-animal="bunny"] #bubble { margin-bottom: 28px; }
+  body[data-animal="bunny"] #panel { margin-bottom: 28px; }
+  #cat[data-animal="bunny"] .collar, #cat[data-animal="bunny"] .scollar { display: none; }
+  #cat[data-animal="bunny"] .mouth, #cat[data-animal="bunny"] .teeth, .bmouth, .carrot { display: none; }
+  #cat[data-animal="bunny"][data-mouth=""] .bmouth { display: inline; }
+  #cat[data-animal="bunny"][data-state="sleep"] .bmouth { display: none; }
+  #cat[data-animal="bunny"][data-state="sleep"] .mouth, #cat[data-animal="bunny"][data-state="sleep"] .teeth { display: inline; }
+  #cat[data-animal="bunny"][data-carrot="1"] .carrot { display: inline; }
+  #cat[data-animal="bunny"][data-state="focus"][data-cup="1"] .carrot { display: none; }
+  .bbody { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 3.6s ease-in-out infinite; }
+  .carrot { animation: none; }
+  #cat[data-act="chew"] .carrot { animation: nibble .3s ease-in-out infinite; }
+  #cat[data-act="chew"] .bmouth { transform-box: fill-box; transform-origin: 50% 0; animation: chew .3s ease-in-out infinite; }
+  @keyframes nibble { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
   /* Bunny: long ears, cotton tail, buck teeth, and hops instead of walking */
   .seg { display: flex; gap: 4px; }
   .bun-only, .bwalk { display: none; }
@@ -220,7 +241,6 @@
   #cat[data-animal="bunny"] .cat-only { display: none; }
   #cat[data-animal="bunny"] .walk { display: none !important; }
   #cat[data-animal="bunny"][data-act="walk"] .bwalk { display: inline; }
-  #cat[data-mouth="o"] .teeth, #cat[data-mouth="wavy"] .teeth { display: none; }
   #cat[data-dir="-1"] .bwalk { transform: scaleX(-1); transform-origin: 100px 96px; }
   body[data-fur="calico"] .bear-l .fur { fill: #E9A15F; }
   body[data-fur="calico"] .bear-r .fur { fill: #4A3B38; }
@@ -334,23 +354,32 @@
       <div class="row"><label for="sound">Sounds</label><input id="sound" type="checkbox" data-set="sound"></div>
       <div class="row"><label for="wander">Wander around</label><input id="wander" type="checkbox" data-set="wander"></div>
       <div class="row"><label for="cup">Coffee cup while focusing</label><input id="cup" type="checkbox" data-set="cup"></div>
+      <div class="row"><label for="carrot">Bunny holds a carrot</label><input id="carrot" type="checkbox" data-set="carrot"></div>
       <div class="row"><label for="nightlook">Sleepy look at night</label><input id="nightlook" type="checkbox" data-set="nightlook"></div>
       <div class="row"><label for="startup">Start with my computer</label><input id="startup" type="checkbox"></div>
     </div>
   </section>
 
   <svg id="cat" data-state="idle" data-act="" data-face="open" data-mouth="" data-dir="1" data-acc="none" viewBox="0 0 200 192" width="230" height="221" role="img" aria-label="Mochi the cat">
-    <defs><clipPath id="headclip"><ellipse cx="100" cy="85" rx="62" ry="50"/></clipPath><clipPath id="headclip2"><ellipse cx="146" cy="96" rx="34" ry="30"/></clipPath><clipPath id="headclip3"><ellipse cx="146" cy="96" rx="32" ry="28"/></clipPath><clipPath id="bbodyclip"><ellipse cx="88" cy="128" rx="42" ry="27"/></clipPath><clipPath id="bodyclip"><ellipse cx="92" cy="128" rx="46" ry="26"/></clipPath></defs>
+    <defs><clipPath id="bwheadclip"><path d="M146 69 C160 69 170 78 174 90 C180 98 182 108 177 116 C170 125 156 129 144 129 C130 129 118 124 114 114 C110 104 113 96 118 90 C122 78 132 69 146 69 Z"/></clipPath><clipPath id="bheadclip"><path d="M100 36 C126 36 142 50 148 70 C152 82 166 90 168 106 C170 124 150 138 126 138 C114 140 86 140 74 138 C50 138 30 124 32 106 C34 90 48 82 52 70 C58 50 74 36 100 36 Z"/></clipPath><clipPath id="headclip"><ellipse cx="100" cy="85" rx="62" ry="50"/></clipPath><clipPath id="headclip2"><ellipse cx="146" cy="96" rx="34" ry="30"/></clipPath><clipPath id="headclip3"><ellipse cx="146" cy="96" rx="32" ry="28"/></clipPath><clipPath id="bbodyclip"><ellipse cx="88" cy="128" rx="42" ry="27"/></clipPath><clipPath id="bodyclip"><ellipse cx="92" cy="128" rx="46" ry="26"/></clipPath></defs>
     <g class="flip">
      <g class="sit">
       <g class="tail cat-only"><path class="deep-s" d="M134 162 C176 168 184 120 164 108" fill="none" stroke-width="15" stroke-linecap="round"/></g>
-      <g class="bun-only ctail"><circle cx="138" cy="156" r="12" fill="#fff" stroke="#E4D9CF" stroke-width="1.5"/><circle cx="144" cy="151" r="4" fill="#fff"/></g>
-      <g class="body">
+      <g class="bun-only ctail"><circle cx="152" cy="158" r="12" fill="#fff" stroke="#E4D9CF" stroke-width="1.5"/><circle cx="157" cy="153" r="4" fill="#fff"/></g>
+      <g class="body cat-only">
         <ellipse class="fur" cx="100" cy="152" rx="36" ry="30"/>
         <ellipse class="belly" cx="100" cy="160" rx="22" ry="20"/>
         <ellipse class="belly" cx="80" cy="182" rx="13" ry="8"/>
         <ellipse class="belly" cx="120" cy="182" rx="13" ry="8"/>
         <path d="M74 180 v5 M80 181 v5 M86 180 v5 M114 180 v5 M120 181 v5 M126 180 v5" stroke="#F4A3B3" stroke-width="1.8" stroke-linecap="round"/>
+      </g>
+      <g class="bun-only bbody">
+        <ellipse class="fur" cx="66" cy="160" rx="19" ry="22"/>
+        <ellipse class="fur" cx="134" cy="160" rx="19" ry="22"/>
+        <ellipse class="fur" cx="100" cy="152" rx="38" ry="32"/>
+        <ellipse class="belly" cx="100" cy="160" rx="25" ry="23"/>
+        <ellipse class="belly" cx="78" cy="184" rx="18" ry="8"/><ellipse class="belly" cx="122" cy="184" rx="18" ry="8"/>
+        <path d="M70 182 v6 M77 181 v7 M84 182 v6 M116 182 v6 M123 181 v7 M130 182 v6" stroke="#F4A3B3" stroke-width="1.8" stroke-linecap="round"/>
       </g>
       <g class="head">
         <g class="ear-l cat-only">
@@ -361,15 +390,18 @@
           <path class="fur fur-s" d="M154 66 L148 14 L108 44 Z" stroke-width="4" stroke-linejoin="round"/>
           <path class="inner" d="M144 54 L142 28 L122 44 Z"/>
         </g>
-        <g class="bun-only bear bear-l"><ellipse class="fur" cx="72" cy="30" rx="13" ry="30" transform="rotate(-9 74 58)"/><ellipse class="inner" cx="72" cy="33" rx="6.5" ry="22" transform="rotate(-9 74 58)"/></g>
-        <g class="bun-only bear bear-r"><ellipse class="fur" cx="128" cy="30" rx="13" ry="30" transform="rotate(9 126 58)"/><ellipse class="inner" cx="128" cy="33" rx="6.5" ry="22" transform="rotate(9 126 58)"/></g>
-        <ellipse class="fur" cx="100" cy="85" rx="62" ry="50"/>
+        <g class="bun-only bear bear-l"><path class="fur" d="M60 64 C44 40 42 0 54 -20 C70 -6 90 32 92 58 Z"/><path class="inner" d="M66 56 C57 36 56 8 60 -6 C72 8 82 32 84 52 Z"/></g>
+        <g class="bun-only bear bear-r"><path class="fur" d="M140 64 C156 40 158 0 146 -20 C130 -6 110 32 108 58 Z"/><path class="inner" d="M134 56 C143 36 144 8 140 -6 C128 8 118 32 116 52 Z"/></g>
+        <ellipse class="fur cat-only" cx="100" cy="85" rx="62" ry="50"/>
+        <path class="fur bun-only" d="M100 36 C126 36 142 50 148 70 C152 82 166 90 168 106 C170 124 150 138 126 138 C114 140 86 140 74 138 C50 138 30 124 32 106 C34 90 48 82 52 70 C58 50 74 36 100 36 Z"/>
+        <g class="bun-only"><path class="belly" d="M36 100 Q26 103 24 109 Q30 109 28 115 Q33 114 36 118 Z"/><path class="belly" d="M164 100 Q174 103 176 109 Q170 109 172 115 Q167 114 164 118 Z"/></g>
         <g class="patch" clip-path="url(#headclip)">
           <ellipse cx="52" cy="62" rx="30" ry="26" fill="#E9A15F"/>
           <ellipse cx="148" cy="100" rx="26" ry="22" fill="#4A3B38"/>
         </g>
         <g class="deep-s cat-only" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M100 40 v12"/><path d="M88 42 l3 10"/><path d="M112 42 l-3 10"/></g>
 
+        <ellipse class="bun-only belly muzzle" cx="72" cy="113" rx="34" ry="17"/><ellipse class="bun-only belly muzzle" cx="128" cy="113" rx="34" ry="17"/><ellipse class="bun-only belly muzzle" cx="100" cy="115" rx="26" ry="16"/>
         <g class="eyes-open">
           <g class="eye">
             <ellipse class="iris" cx="76" cy="88" rx="9.5" ry="12"/><ellipse cx="76" cy="88" rx="6" ry="9" fill="#1D1416"/>
@@ -388,12 +420,19 @@
         </g>
         <g class="eyes-happy line-s" fill="none" stroke-width="3" stroke-linecap="round"><path d="M66 94 q10 -11 20 0"/><path d="M114 94 q10 -11 20 0"/></g>
 
-        <ellipse class="blush" cx="58" cy="106" rx="10" ry="6" opacity=".6"/>
-        <ellipse class="blush" cx="142" cy="106" rx="10" ry="6" opacity=".6"/>
+        <ellipse class="blush cat-only" cx="58" cy="106" rx="10" ry="6" opacity=".6"/>
+        <ellipse class="blush cat-only" cx="142" cy="106" rx="10" ry="6" opacity=".6"/>
+        <ellipse class="bun-only blush" cx="62" cy="113" rx="10" ry="6" opacity=".6"/><ellipse class="bun-only blush" cx="138" cy="113" rx="10" ry="6" opacity=".6"/>
         <path class="nose" d="M95 100 h10 l-5 6 z" fill="#E9788B" stroke="#E9788B" stroke-width="1.5" stroke-linejoin="round"/>
         <g class="mouth line-s" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M100 106 v3 M100 109 q-6 6 -12 1 M100 109 q6 6 12 1"/></g>
         <path class="mouth-wavy line-s" d="M86 113 q4 -5 7 0 t7 0 t7 0 t7 0" fill="none" stroke-width="2.2" stroke-linecap="round"/>
         <ellipse class="mouth-o" cx="100" cy="116" rx="6" ry="8" fill="#7A2E3E"/>
+        <g class="bun-only bmouth">
+          <path d="M88 109 Q100 129 112 109 Q100 113 88 109 Z" fill="#8E1F31" stroke="#7A1A2A" stroke-width="1.2" stroke-linejoin="round"/>
+          <ellipse cx="100" cy="120" rx="6" ry="3.5" fill="#F4A3B3"/>
+          <rect x="95.4" y="109.5" width="4.6" height="8.5" rx="1.4" fill="#fff" stroke="#D9C9B8" stroke-width="1"/>
+          <rect x="100" y="109.5" width="4.6" height="8.5" rx="1.4" fill="#fff" stroke="#D9C9B8" stroke-width="1"/>
+        </g>
         <g class="bun-only teeth"><rect x="96.4" y="110" width="3.6" height="7" rx="1.2" fill="#fff" stroke="#E4D9CF" stroke-width=".8"/><rect x="100" y="110" width="3.6" height="7" rx="1.2" fill="#fff" stroke="#E4D9CF" stroke-width=".8"/></g>
         <g class="line-s whisk" stroke-width="1.6" stroke-linecap="round" opacity=".5"><path d="M44 98 L22 92 M44 106 L22 108 M156 98 L178 92 M156 106 L178 108"/></g>
 
@@ -407,6 +446,16 @@
         <g class="acc acc-nightcap"><path d="M78 46 Q80 6 126 36 Q104 28 122 46 Z" fill="#6E7FD8"/><circle cx="96" cy="30" r="2" fill="#fff"/><circle cx="108" cy="38" r="1.6" fill="#fff"/><rect x="76" y="40" width="50" height="10" rx="5" fill="#DDE3FF"/><circle cx="127" cy="37" r="6" fill="#fff"/></g>
       </g>
 
+      <g class="bun-only barms">
+        <g class="carrot"><g transform="translate(108,148) rotate(35)">
+          <path d="M0 -4 Q-7 -17 -4 -27 Q1 -16 0 -4 Z M0 -4 Q0 -19 4 -28 Q7 -15 0 -4 Z M0 -4 Q9 -13 15 -17 Q11 -6 0 -4 Z" fill="#5BAA3C" stroke="#3E7F2A" stroke-width="1" stroke-linejoin="round"/>
+          <path d="M-11 -2 Q0 -8 11 -2 Q8 22 0 40 Q-8 22 -11 -2 Z" fill="#F28C28" stroke="#C9650F" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M-5 6 h6 M-3 16 h6 M-1 26 h4" stroke="#C9650F" stroke-width="1.8" stroke-linecap="round"/>
+        </g></g>
+        <ellipse class="fur" cx="76" cy="146" rx="20" ry="10" transform="rotate(28 76 146)"/>
+        <ellipse class="fur" cx="127" cy="142" rx="18" ry="9" transform="rotate(-24 127 142)"/>
+        <ellipse class="fur" cx="96" cy="155" rx="9" ry="8"/><ellipse class="fur" cx="113" cy="143" rx="9" ry="8"/>
+      </g>
       <g class="dstars">
         <g class="dstar d1"><polygon points="0,-6 1.8,-1.9 5.7,-1.9 2.6,0.7 3.5,4.9 0,2.4 -3.5,4.9 -2.6,0.7 -5.7,-1.9 -1.8,-1.9" fill="#FFC94D"/></g><g class="dstar d2"><polygon points="0,-6 1.8,-1.9 5.7,-1.9 2.6,0.7 3.5,4.9 0,2.4 -3.5,4.9 -2.6,0.7 -5.7,-1.9 -1.8,-1.9" fill="#FFC94D"/></g><g class="dstar d3"><polygon points="0,-6 1.8,-1.9 5.7,-1.9 2.6,0.7 3.5,4.9 0,2.4 -3.5,4.9 -2.6,0.7 -5.7,-1.9 -1.8,-1.9" fill="#FFC94D"/></g>
       </g>
@@ -435,7 +484,7 @@
         <g class="patch" clip-path="url(#headclip2)"><ellipse cx="126" cy="80" rx="18" ry="16" fill="#E9A15F"/><ellipse cx="122" cy="106" rx="13" ry="11" fill="#4A3B38"/></g>
         <g class="deep-s" stroke-width="3" stroke-linecap="round" fill="none"><path d="M140 70 v9 M148 69 l1 9 M132 72 l3 8"/></g>
         <g class="eye"><ellipse class="iris" cx="160" cy="94" rx="7" ry="9"/><ellipse cx="160" cy="94" rx="4.5" ry="7" fill="#1D1416"/><circle cx="162.5" cy="90" r="3" fill="#fff"/><circle cx="158" cy="98" r="1.6" fill="#fff"/></g>
-        <ellipse class="blush" cx="152" cy="109" rx="8" ry="5" opacity=".6"/>
+        <ellipse class="blush" cx="158" cy="109" rx="8" ry="5" opacity=".6"/>
         <path d="M174 101 h8 l-4 5 z" fill="#E9788B" stroke="#E9788B" stroke-width="1.5" stroke-linejoin="round"/>
         <path class="line-s" d="M178 106 v2 M178 108 q-4 4 -9 1" fill="none" stroke-width="2" stroke-linecap="round"/>
         <g class="line-s" stroke-width="1.5" stroke-linecap="round" opacity=".5"><path d="M176 105 L194 99 M176 109 L194 111"/></g>
@@ -465,10 +514,11 @@
         <g class="bhind"><ellipse class="fur deep-s" cx="64" cy="152" rx="23" ry="21" stroke-width="1.6" stroke-opacity=".55"/><rect class="fur" x="55" y="164" width="14" height="12" rx="6" transform="rotate(8 60 164)"/><ellipse class="fur deep-s" cx="58" cy="175" rx="22" ry="6.5" stroke-width="1.4" stroke-opacity=".55"/></g>
         <g class="bfront"><rect class="fur" x="113" y="154" width="11" height="22" rx="5.5"/><ellipse class="belly" cx="118.5" cy="177" rx="8" ry="5"/></g>
         <g transform="translate(0,14)"><g class="whead"><g transform="translate(146 96) scale(1.35) translate(-146 -96)">
-        <g class="bear bear-f"><ellipse class="deep" cx="133" cy="54" rx="8" ry="19" transform="rotate(-17 135 74)"/></g>
-        <g class="bear bear-n bear-r"><ellipse class="fur" cx="147" cy="52" rx="9" ry="20" transform="rotate(-13 149 74)"/><ellipse class="inner" cx="147" cy="54" rx="4.4" ry="14" transform="rotate(-13 149 74)"/></g>
-        <ellipse class="fur" cx="146" cy="96" rx="32" ry="28"/>
+        <g class="bear bear-f"><path class="deep" d="M124 74 C116 54 118 34 128 16 C138 34 142 56 138 74 Z" transform="rotate(-17 135 74)"/></g>
+        <g class="bear bear-n bear-r"><path class="fur" d="M142 74 C136 52 138 30 150 10 C160 30 162 56 156 74 Z" transform="rotate(-13 149 74)"/><path class="inner" d="M147 70 C144 52 146 34 150 22 C155 36 156 54 153 70 Z" transform="rotate(-13 149 74)"/></g>
+        <path class="fur" d="M146 69 C160 69 170 78 174 90 C180 98 182 108 177 116 C170 125 156 129 144 129 C130 129 118 124 114 114 C110 104 113 96 118 90 C122 78 132 69 146 69 Z"/>
         <g class="patch" clip-path="url(#headclip3)"><ellipse cx="126" cy="80" rx="18" ry="16" fill="#E9A15F"/><ellipse cx="122" cy="106" rx="13" ry="11" fill="#4A3B38"/></g>
+        <ellipse class="belly muzzle" cx="156" cy="113" rx="22" ry="11"/>
         <g class="eye"><ellipse class="iris" cx="160" cy="94" rx="7" ry="9"/><ellipse cx="160" cy="94" rx="4.5" ry="7" fill="#1D1416"/><circle cx="162.5" cy="90" r="3" fill="#fff"/><circle cx="158" cy="98" r="1.6" fill="#fff"/></g>
         <ellipse class="blush" cx="152" cy="109" rx="8" ry="5" opacity=".6"/>
         <path d="M174 101 h8 l-4 5 z" fill="#E9788B" stroke="#E9788B" stroke-width="1.5" stroke-linejoin="round"/>
@@ -509,7 +559,7 @@
   const DEFAULTS = () => ({
     notes: [{ id: 1, text: '' }], active: 1, todos: [], stats: {},
     settings: { fur: 'peach', acc: 'none', theme: 'auto', season: true, sound: true, wander: true, remind: 45,
-      name: 'Mochi', tone: 'sweet', phrases: '', cup: true, nightlook: true, animal: 'cat' },
+      name: 'Mochi', tone: 'sweet', phrases: '', cup: true, nightlook: true, animal: 'cat', carrot: true },
   });
   let store = DEFAULTS();
   let saveTimer;
@@ -933,6 +983,7 @@
     const sleepy = s.nightlook && (h >= 23 || h < 5);
     cat.dataset.sleepy = sleepy ? '1' : '';
     cat.dataset.cup = s.cup ? '1' : '';
+    cat.dataset.carrot = s.carrot ? '1' : '';
     let acc = s.acc;
     if (acc === 'none') {
       if (sleepy) acc = 'nightcap';
@@ -942,6 +993,7 @@
     cat.dataset.acc = acc;
     const name = (s.name || '').trim() || 'Mochi';
     $('#catName').textContent = name; document.title = name; cat.dataset.animal = s.animal === 'bunny' ? 'bunny' : 'cat';
+    document.body.dataset.animal = cat.dataset.animal;
     cat.setAttribute('aria-label', `${name} the ${cat.dataset.animal}`);
     $$('#animals button').forEach((b) => b.classList.toggle('on', b.dataset.animal === cat.dataset.animal));
     $$('#furs button').forEach((b) => b.classList.toggle('on', b.dataset.fur === s.fur));
