@@ -218,10 +218,15 @@
   #cat[data-animal="bunny"] .bbody .fur, #cat[data-animal="bunny"] .bbody .belly, #cat[data-animal="bunny"] .barms .fur {
     stroke: var(--fur-deep); stroke-opacity: .55; stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke;
   }
-  #cat[data-animal="bunny"] .sit .head .patch, #cat[data-animal="bunny"] .sit .muzzle { clip-path: url(#bheadclip); }
-  #cat[data-animal="bunny"] .bwalk .muzzle { clip-path: url(#bwheadclip); }
+  #cat[data-animal="bunny"] .sit .head .patch { clip-path: url(#bheadclip); }
+  #cat[data-animal="bunny"] .sit .muzzle { clip-path: url(#bmuzzleclip); }
+  #cat[data-animal="bunny"] .bwalk .muzzle { clip-path: url(#bwmuzzleclip); }
   body[data-animal="bunny"] #bubble { margin-bottom: 28px; }
   body[data-animal="bunny"] #panel { margin-bottom: 28px; }
+  /* White bunny: no cream patches. Cheeks, cheek fluff and belly are the same pure white as the fur. */
+  body[data-fur="white"] #cat[data-animal="bunny"] { --belly: #FFFFFF; --fur-deep: #E6E0F0; }
+  /* The soft edge that keeps a white animal visible on a light desktop (cat and bunny) */
+  body[data-fur="white"] #cat { filter: drop-shadow(0 0 1.2px rgba(70, 60, 90, .45)); }
   #cat[data-animal="bunny"] .collar, #cat[data-animal="bunny"] .scollar { display: none; }
   #cat[data-animal="bunny"] .mouth, #cat[data-animal="bunny"] .teeth, .bmouth, .carrot { display: none; }
   #cat[data-animal="bunny"][data-mouth=""] .bmouth { display: inline; }
@@ -361,7 +366,7 @@
   </section>
 
   <svg id="cat" data-state="idle" data-act="" data-face="open" data-mouth="" data-dir="1" data-acc="none" viewBox="0 0 200 192" width="230" height="221" role="img" aria-label="Mochi the cat">
-    <defs><clipPath id="bwheadclip"><path d="M146 69 C160 69 170 78 174 90 C180 98 182 108 177 116 C170 125 156 129 144 129 C130 129 118 124 114 114 C110 104 113 96 118 90 C122 78 132 69 146 69 Z"/></clipPath><clipPath id="bheadclip"><path d="M100 36 C126 36 142 50 148 70 C152 82 166 90 168 106 C170 124 150 138 126 138 C114 140 86 140 74 138 C50 138 30 124 32 106 C34 90 48 82 52 70 C58 50 74 36 100 36 Z"/></clipPath><clipPath id="headclip"><ellipse cx="100" cy="85" rx="62" ry="50"/></clipPath><clipPath id="headclip2"><ellipse cx="146" cy="96" rx="34" ry="30"/></clipPath><clipPath id="headclip3"><ellipse cx="146" cy="96" rx="32" ry="28"/></clipPath><clipPath id="bbodyclip"><ellipse cx="88" cy="128" rx="42" ry="27"/></clipPath><clipPath id="bodyclip"><ellipse cx="92" cy="128" rx="46" ry="26"/></clipPath></defs>
+    <defs><clipPath id="bwheadclip"><path d="M146 69 C160 69 170 78 174 90 C180 98 182 108 177 116 C170 125 156 129 144 129 C130 129 118 124 114 114 C110 104 113 96 118 90 C122 78 132 69 146 69 Z"/></clipPath><clipPath id="bmuzzleclip"><path d="M100 36 C126 36 142 50 148 70 C152 82 166 90 168 106 C170 124 150 138 126 138 C114 140 86 140 74 138 C50 138 30 124 32 106 C34 90 48 82 52 70 C58 50 74 36 100 36 Z" transform="translate(100 92) scale(.93) translate(-100 -92)"/></clipPath><clipPath id="bwmuzzleclip"><path d="M146 69 C160 69 170 78 174 90 C180 98 182 108 177 116 C170 125 156 129 144 129 C130 129 118 124 114 114 C110 104 113 96 118 90 C122 78 132 69 146 69 Z" transform="translate(146 99) scale(.92) translate(-146 -99)"/></clipPath><clipPath id="bheadclip"><path d="M100 36 C126 36 142 50 148 70 C152 82 166 90 168 106 C170 124 150 138 126 138 C114 140 86 140 74 138 C50 138 30 124 32 106 C34 90 48 82 52 70 C58 50 74 36 100 36 Z"/></clipPath><clipPath id="headclip"><ellipse cx="100" cy="85" rx="62" ry="50"/></clipPath><clipPath id="headclip2"><ellipse cx="146" cy="96" rx="34" ry="30"/></clipPath><clipPath id="headclip3"><ellipse cx="146" cy="96" rx="32" ry="28"/></clipPath><clipPath id="bbodyclip"><ellipse cx="88" cy="128" rx="42" ry="27"/></clipPath><clipPath id="bodyclip"><ellipse cx="92" cy="128" rx="46" ry="26"/></clipPath></defs>
     <g class="flip">
      <g class="sit">
       <g class="tail cat-only"><path class="deep-s" d="M134 162 C176 168 184 120 164 108" fill="none" stroke-width="15" stroke-linecap="round"/></g>
@@ -401,7 +406,7 @@
         </g>
         <g class="deep-s cat-only" stroke-width="3.5" stroke-linecap="round" fill="none"><path d="M100 40 v12"/><path d="M88 42 l3 10"/><path d="M112 42 l-3 10"/></g>
 
-        <ellipse class="bun-only belly muzzle" cx="72" cy="113" rx="34" ry="17"/><ellipse class="bun-only belly muzzle" cx="128" cy="113" rx="34" ry="17"/><ellipse class="bun-only belly muzzle" cx="100" cy="115" rx="26" ry="16"/>
+        <ellipse class="bun-only belly muzzle" cx="70" cy="113" rx="38" ry="20"/><ellipse class="bun-only belly muzzle" cx="130" cy="113" rx="38" ry="20"/><ellipse class="bun-only belly muzzle" cx="100" cy="117" rx="28" ry="21"/>
         <g class="eyes-open">
           <g class="eye">
             <ellipse class="iris" cx="76" cy="88" rx="9.5" ry="12"/><ellipse cx="76" cy="88" rx="6" ry="9" fill="#1D1416"/>
@@ -518,7 +523,7 @@
         <g class="bear bear-n bear-r"><path class="fur" d="M142 74 C136 52 138 30 150 10 C160 30 162 56 156 74 Z" transform="rotate(-13 149 74)"/><path class="inner" d="M147 70 C144 52 146 34 150 22 C155 36 156 54 153 70 Z" transform="rotate(-13 149 74)"/></g>
         <path class="fur" d="M146 69 C160 69 170 78 174 90 C180 98 182 108 177 116 C170 125 156 129 144 129 C130 129 118 124 114 114 C110 104 113 96 118 90 C122 78 132 69 146 69 Z"/>
         <g class="patch" clip-path="url(#headclip3)"><ellipse cx="126" cy="80" rx="18" ry="16" fill="#E9A15F"/><ellipse cx="122" cy="106" rx="13" ry="11" fill="#4A3B38"/></g>
-        <ellipse class="belly muzzle" cx="156" cy="113" rx="22" ry="11"/>
+        <ellipse class="belly muzzle" cx="157" cy="113" rx="25" ry="13"/>
         <g class="eye"><ellipse class="iris" cx="160" cy="94" rx="7" ry="9"/><ellipse cx="160" cy="94" rx="4.5" ry="7" fill="#1D1416"/><circle cx="162.5" cy="90" r="3" fill="#fff"/><circle cx="158" cy="98" r="1.6" fill="#fff"/></g>
         <ellipse class="blush" cx="152" cy="109" rx="8" ry="5" opacity=".6"/>
         <path d="M174 101 h8 l-4 5 z" fill="#E9788B" stroke="#E9788B" stroke-width="1.5" stroke-linejoin="round"/>
